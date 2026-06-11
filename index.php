@@ -48,13 +48,7 @@ $projects = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Project Name</th>
-                    <th>Description</th>
-                    <th>Status</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                </tr>
+                   <th>ID</th><th>Project Name</th><th>Description</th><th>Status</th><th>Start Date</th><th>End Date</th><th>Action</th>                </tr>
             </thead>
             <tbody>
                 <?php if (count($projects) > 0): ?>
@@ -75,6 +69,13 @@ $projects = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php else: ?>
                     <tr>
                         <td colspan="6">No projects found. Click "Add New Project" to get started.</td>
+<td><?= $project['id'] ?></td>
+<td><?= htmlspecialchars($project['project_name']) ?></td>
+<td><?= htmlspecialchars($project['description']) ?></td>
+<td><span class="status <?= str_replace(' ', '', $project['status']) ?>"><?= $project['status'] ?></span></td>
+<td><?= $project['start_date'] ?? '-' ?></td>
+<td><?= $project['end_date'] ?? '-' ?></td>
+<td><a href="delete_project.php?id=<?= $project['id'] ?>" onclick="return confirm('Are you sure?')">Delete</a></td>
                     </tr>
                 <?php endif; ?>
             </tbody>
